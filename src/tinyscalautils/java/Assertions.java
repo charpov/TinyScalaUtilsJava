@@ -48,6 +48,14 @@ public class Assertions {
     assertions.requireState(condition, message, args);
   }
 
+  public static void requireElement(boolean condition) {
+    assertions.requireElement(condition);
+  }
+
+  public static void requireElement(boolean condition, String message, Object... args) {
+    assertions.requireElement(condition, message, args);
+  }
+
   public static <A> A checkNonNull(@Nullable A obj) {
     return assertions.checkNonNull(obj);
   }

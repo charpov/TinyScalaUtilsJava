@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 import scala.NotImplementedError;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static tinyscalautils.java.Assertions.*;
@@ -30,6 +31,20 @@ public class AssertionsSuite {
   void testRequireStateMessage() {
     assertDoesNotThrow(() -> requireState(true, "X"));
     var ex = assertThrows(IllegalStateException.class, () -> requireState(false, "%s.%d", "X", 42));
+    assertEquals("X.42", ex.getMessage());
+  }
+
+  @Test
+  void testRequireElement() {
+    assertDoesNotThrow(() -> requireElement(true));
+    var ex = assertThrows(NoSuchElementException.class, () -> requireElement(false));
+    assertNull(ex.getMessage());
+  }
+
+  @Test
+  void testRequireElementMessage() {
+    assertDoesNotThrow(() -> requireElement(true, "X"));
+    var ex = assertThrows(NoSuchElementException.class, () -> requireElement(false, "%s.%d", "X", 42));
     assertEquals("X.42", ex.getMessage());
   }
 
